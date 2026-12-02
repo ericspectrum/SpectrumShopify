@@ -660,25 +660,33 @@ a,p,span,button{
   }
 
   .shopify-section--header .header .header__inline-navigation {
+    display: flex;
     flex: 1 1 100% !important;
+    align-items: center;
+    gap: 12px;
     width: 100%;
     min-width: 0;
     max-width: none !important;
     margin-inline: 0 !important;
-    justify-content: stretch;
+    justify-content: flex-start;
     overflow: visible;
   }
 
   .shopify-section--header .header .header__inline-navigation .header__linklist {
     display: flex;
+    flex: 1 1 auto;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    width: 100% !important;
+    justify-content: flex-start;
+    width: auto !important;
     max-width: 100% !important;
-    column-gap: 18px;
+    column-gap: 14px;
     row-gap: 10px;
     overflow: visible;
+  }
+
+  .shopify-section--header .header .header__inline-navigation .catalog-menu {
+    margin-inline-start: 0;
   }
 
   /* Keep items static so .mega-menu (absolute, width 100%) anchors to the sticky header section */
@@ -910,6 +918,20 @@ a,p,span,button{
 .header__linklist-item--cta-sale .header__linklist-link:hover {
   background: #9676d6;
   border-color: #9676d6;
+  color: #FAF7F4;
+}
+
+.header__linklist-item--cta-under .header__linklist-link,
+.header__linklist-item--cta-shop-all .header__linklist-link {
+  background: transparent;
+  color: #39153C;
+  border-color: rgba(57, 21, 60, 0.28);
+}
+
+.header__linklist-item--cta-under .header__linklist-link:hover,
+.header__linklist-item--cta-shop-all .header__linklist-link:hover {
+  background: #39153C;
+  border-color: #39153C;
   color: #FAF7F4;
 }
 
@@ -2110,3 +2132,539 @@ a,p,span,button{
 /* keep mobile nav flexible on very small screens */
    
  }
+
+/* ==========================================================================
+   Desktop catalog menu (Rozetka-style)
+   ========================================================================== */
+
+.catalog-menu__drawer[hidden] {
+  display: none !important;
+}
+
+body.catalog-menu-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-menu__backdrop,
+  .catalog-menu__panel,
+  .catalog-menu__shell {
+    transition: none !important;
+  }
+}
+
+.catalog-menu {
+  display: none;
+}
+
+.catalog-menu__trigger.button {
+  --button-background: 0, 185, 226;
+  --button-text-color: 250, 247, 244;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 16px !important;
+  border: 0;
+  border-radius: 999px;
+  font-family: 'Lausanne', sans-serif;
+  font-size: 14px !important;
+  font-weight: 600;
+  letter-spacing: 0.02em !important;
+  line-height: 1.2 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+  box-shadow: none;
+  vertical-align: middle;
+}
+
+.catalog-menu__trigger.button:focus-visible {
+  outline: 2px solid #037E99;
+  outline-offset: 2px;
+}
+
+.catalog-menu__trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* Keep whole header group above page content */
+.shopify-section-group-header-group,
+.shopify-section--header {
+  position: relative;
+  z-index: 60;
+  overflow: visible;
+}
+
+/* Header stays above the catalog drawer (so it is never blurred) */
+.shopify-section--header .header {
+  position: relative;
+  z-index: 5;
+}
+
+.catalog-menu__drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  padding-top: var(--catalog-menu-top, 0px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.catalog-menu__drawer.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Backdrop is BEHIND the panel inside the same drawer — never above the menu */
+.catalog-menu__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(57, 21, 60, 0.05);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    opacity 0.28s ease,
+    backdrop-filter 0.32s ease,
+    -webkit-backdrop-filter 0.32s ease;
+}
+
+.catalog-menu__drawer.is-open .catalog-menu__backdrop {
+  opacity: 1;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.catalog-menu__panel {
+  /* ~1 parent row ≈ 44px; min = 5 rows + list paddings */
+  --catalog-row: 44px;
+  --catalog-min-h: calc(var(--catalog-row) * 5 + 34px);
+  --catalog-max-h: calc(100dvh - var(--catalog-menu-top, 0px) - 28px);
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  max-height: var(--catalog-max-h);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  /* padding = inset from viewport edges */
+  padding: 12px 16px 16px;
+  /* Let outside-of-shell clicks reach the backdrop */
+  pointer-events: none;
+}
+
+.catalog-menu__shell {
+  display: grid;
+  grid-template-columns: minmax(240px, 28%) minmax(0, 1fr);
+  grid-template-rows: auto;
+  width: 100%;
+  max-width: var(--container-max-width, 1400px);
+  height: auto;
+  min-height: var(--catalog-min-h);
+  max-height: calc(var(--catalog-max-h) - 28px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(0, 185, 226, 0.12);
+  box-shadow: 0 18px 40px rgba(57, 21, 60, 0.12);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(-14px) scale(0.985);
+  transform-origin: top center;
+  transition:
+    opacity 0.26s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.catalog-menu__drawer.is-open .catalog-menu__shell {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.catalog-menu__parents {
+  border-inline-end: 1px solid rgba(0, 185, 226, 0.1);
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: var(--catalog-min-h);
+  max-height: inherit;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.catalog-menu__parent-list {
+  margin: 0;
+  padding: 14px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.catalog-menu__parent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #39153C;
+  font-family: 'Lausanne', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.catalog-menu__parent:hover,
+.catalog-menu__parent:focus-visible,
+.catalog-menu__parent.is-active {
+  background: rgba(0, 185, 226, 0.08);
+  color: #00B9E2;
+  outline: none;
+}
+
+.catalog-menu__parent-label {
+  min-width: 0;
+}
+
+.catalog-menu__parent-chevron {
+  display: inline-flex;
+  color: currentColor;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.catalog-menu__parent.is-active .catalog-menu__parent-chevron,
+.catalog-menu__parent:hover .catalog-menu__parent-chevron {
+  opacity: 1;
+}
+
+/* Highlighted CTA parents */
+.catalog-menu__parent-item--cta {
+  margin-block: 2px;
+}
+
+.catalog-menu__parent--cta {
+  font-weight: 600;
+  justify-content: center;
+}
+
+.catalog-menu__parent--cta .catalog-menu__parent-chevron {
+  display: none;
+}
+
+.catalog-menu__parent--new {
+  background: #D0FFEC;
+  color: #00B9E2;
+}
+
+.catalog-menu__parent--new:hover,
+.catalog-menu__parent--new:focus-visible,
+.catalog-menu__parent--new.is-active {
+  background: #00B9E2;
+  color: #FAF7F4;
+}
+
+.catalog-menu__parent--best {
+  background: transparent;
+  color: #00B9E2;
+  box-shadow: inset 0 0 0 1.5px #00B9E2;
+}
+
+.catalog-menu__parent--best:hover,
+.catalog-menu__parent--best:focus-visible,
+.catalog-menu__parent--best.is-active {
+  background: #00B9E2;
+  color: #FAF7F4;
+  box-shadow: inset 0 0 0 1.5px #00B9E2;
+}
+
+.catalog-menu__parent--sale {
+  background: #AE8FE9;
+  color: #FAF7F4;
+}
+
+.catalog-menu__parent--sale:hover,
+.catalog-menu__parent--sale:focus-visible,
+.catalog-menu__parent--sale.is-active {
+  background: #9676d6;
+  color: #FAF7F4;
+}
+
+.catalog-menu__content {
+  position: relative;
+  overflow: hidden;
+  min-height: var(--catalog-min-h);
+  max-height: inherit;
+  background: #FAF7F4;
+}
+
+.catalog-menu__pane {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 28px 32px 32px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.catalog-menu__pane[hidden] {
+  display: none !important;
+}
+
+.catalog-menu__pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 185, 226, 0.1);
+}
+
+.catalog-menu__pane-title {
+  display: inline-block;
+  min-width: 0;
+  font-family: Lausanne, sans-serif !important;
+  font-size: 22px;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: #39153C;
+  text-decoration: none;
+}
+
+.catalog-menu__pane-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: stretch;
+  container-type: inline-size;
+  container-name: catalog-pane;
+}
+
+.catalog-menu__pane-body .catalog-menu__columns {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.catalog-menu__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px 16px;
+}
+
+.catalog-menu__column-title {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-family: 'Lausanne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: #00B9E2;
+  text-decoration: none;
+}
+
+.catalog-menu__column-title:hover,
+.catalog-menu__column-title:focus-visible {
+  color: #037E99;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.catalog-menu__links {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.catalog-menu__link {
+  color: #39153C;
+  font-family: 'Lausanne', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.catalog-menu__link:hover,
+.catalog-menu__link:focus-visible {
+  color: #00B9E2;
+}
+
+.catalog-menu__shop-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  color: #00B9E2;
+  font-family: 'Lausanne', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.catalog-menu__shop-all-icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  transition: transform 0.2s ease;
+}
+
+.catalog-menu__shop-all-icon .icon {
+  width: 14px;
+  height: 12px;
+}
+
+.catalog-menu__shop-all:hover,
+.catalog-menu__shop-all:focus-visible {
+  color: #037E99;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.catalog-menu__shop-all:hover .catalog-menu__shop-all-icon,
+.catalog-menu__shop-all:focus-visible .catalog-menu__shop-all-icon {
+  transform: translateX(3px);
+}
+
+.catalog-menu__images {
+  display: grid;
+  grid-template-columns: repeat(var(--images-cols, 5), minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+/* 6–10 cards: keep equal rows (e.g. 10 → 2×5) */
+.catalog-menu__images[data-images-count="6"] {
+  --images-cols: 3;
+}
+
+.catalog-menu__images[data-images-count="7"],
+.catalog-menu__images[data-images-count="8"] {
+  --images-cols: 4;
+}
+
+.catalog-menu__images[data-images-count="9"],
+.catalog-menu__images[data-images-count="10"] {
+  --images-cols: 5;
+}
+
+/* Only wrap further when the pane is genuinely narrow */
+@container catalog-pane (max-width: 640px) {
+  .catalog-menu__images[data-images-count="5"],
+  .catalog-menu__images[data-images-count="6"] {
+    --images-cols: 3;
+  }
+
+  .catalog-menu__images[data-images-count="7"],
+  .catalog-menu__images[data-images-count="8"],
+  .catalog-menu__images[data-images-count="9"],
+  .catalog-menu__images[data-images-count="10"] {
+    --images-cols: 4;
+  }
+
+  .catalog-menu__images[data-images-count="3"],
+  .catalog-menu__images[data-images-count="4"] {
+    --images-cols: 2;
+  }
+}
+
+.catalog-menu__image-push {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.catalog-menu__image-wrapper {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.catalog-menu__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.catalog-menu__image-heading {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #39153C;
+}
+
+.catalog-menu__image-text {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: rgba(57, 21, 60, 0.7);
+}
+
+.catalog-menu__image-compare {
+  margin-inline-end: 6px;
+  opacity: 0.65;
+}
+
+
+/* Combined alt-nav: keep top nav visible; Collections trigger sits in the nav row */
+@media screen and (min-width: 1000px) {
+  .catalog-menu {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-inline-start: 8px;
+  }
+
+  .header__inline-navigation .catalog-menu {
+    margin-inline-start: 4px;
+  }
+
+  /* Ensure header group + blue bar stay above catalog blur */
+  .shopify-section-group-header-group,
+  .shopify-section--header,
+  .shopify-section--announcement-bar {
+    position: relative;
+    z-index: 60;
+    overflow: visible;
+  }
+}
+
+@media screen and (max-width: 999px) {
+  .catalog-menu,
+  .catalog-menu__drawer {
+    display: none !important;
+  }
+}

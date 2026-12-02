@@ -6,6 +6,26 @@
       {%- assign mega_menu_images = '' -%}
       {%- assign images_count = 0 -%}
       {%- assign nav_cta_class = '' -%}
+      {%- assign is_top_nav_item = false -%}
+
+      {%- comment -%}
+        Combined nav: top nav keeps CTAs + Brands + Learn.
+        Category parents move into the Collections catalog drawer.
+      {%- endcomment -%}
+      {%- if link_title_downcase == 'new arrivals'
+        or link_title_downcase == 'best sellers'
+        or link_title_downcase == 'sale'
+        or link_title_downcase == 'under $50'
+        or link_title_downcase == 'shop all'
+        or link_title_downcase == 'brands'
+        or link_title_downcase == 'learn'
+      -%}
+        {%- assign is_top_nav_item = true -%}
+      {%- endif -%}
+
+      {%- unless is_top_nav_item -%}
+        {%- continue -%}
+      {%- endunless -%}
 
       {%- if link_title_downcase == 'new arrivals' -%}
         {%- assign nav_cta_class = 'header__linklist-item--cta header__linklist-item--cta-new' -%}
@@ -13,6 +33,10 @@
         {%- assign nav_cta_class = 'header__linklist-item--cta header__linklist-item--cta-best' -%}
       {%- elsif link_title_downcase == 'sale' -%}
         {%- assign nav_cta_class = 'header__linklist-item--cta header__linklist-item--cta-sale' -%}
+      {%- elsif link_title_downcase == 'under $50' -%}
+        {%- assign nav_cta_class = 'header__linklist-item--cta header__linklist-item--cta-under' -%}
+      {%- elsif link_title_downcase == 'shop all' -%}
+        {%- assign nav_cta_class = 'header__linklist-item--cta header__linklist-item--cta-shop-all' -%}
       {%- endif -%}
 
       {%- for block in section.blocks -%}

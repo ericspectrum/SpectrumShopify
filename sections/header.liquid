@@ -127,6 +127,7 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
       <nav class="header__inline-navigation" {% unless section.settings.header_layout == 'logo_center_search_open' %}role="navigation"{% endunless %}>
         {%- if menu.links.size > 0 and section.settings.header_layout == 'logo_left_navigation_inline' or section.settings.header_layout == 'logo_left_navigation_center' or section.settings.header_layout == 'logo_center_navigation_inline' -%}
           {%- render 'desktop-menu', menu: menu -%}
+          {%- render 'catalog-menu', menu: menu, part: 'trigger' -%}
         {%- endif -%}
 
         <div class="header__icon-list {% if section.settings.header_layout == 'logo_center_search_open' %}hidden-desk{% endif %}">
@@ -415,6 +416,10 @@ IMPLEMENTATION NOTE: the header in Focal is pretty complex as it allows a lot of
     {%- endif -%}
   </div>
 </store-header>
+
+{%- if section.settings.navigation_menu.links.size > 0 -%}
+  {%- render 'catalog-menu', menu: section.settings.navigation_menu, part: 'drawer' -%}
+{%- endif -%}
 
 {%- comment -%}
 ------------------------------------------------------------------------------------
