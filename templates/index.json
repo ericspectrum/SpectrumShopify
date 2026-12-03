@@ -29,8 +29,8 @@
           "type": "column",
           "settings": {
             "image": "shopify://shop_images/Evolved_Sex_Toys_at_Spectrum_Boutique.png",
-            "heading": "Evloved",
-            "description": "All Evolved sex toys are on sale thru December with code: EVOLVED20",
+            "heading": "Evolved",
+            "description": "All Evolved sex toys, including Gender X and Playboy Pleasure are on sale thru December! Get 20% off  with code: EVOLVED20",
             "link": "shopify://collections/evolved-sex-toys",
             "button_text": "Shop Evolved"
           }
@@ -38,11 +38,11 @@
         "column_LciBjT": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Blush_Black_Friday_Sale_at_Spectrum_Boutique.png",
-            "heading": "Blush Sale",
-            "description": "Take 30% off all Blush sex toys thru 12/2 and get the best prices of the year  with code: BLUSHBFCM",
-            "link": "shopify://collections/blush",
-            "button_text": "Shop Blush"
+            "image": "shopify://shop_images/Essentials.png",
+            "heading": "Essentials",
+            "description": "Take 30% off all Spectrum Essentials body-safe sex toys thru December with code: ESSENTIALS30",
+            "link": "shopify://collections/spectrum-essentials",
+            "button_text": "Shop Essentials"
           }
         },
         "column_nNiD4c": {
