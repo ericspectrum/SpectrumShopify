@@ -13,13 +13,13 @@
       "type": "Custom_Banner_Section",
       "custom_css": [],
       "settings": {
-        "image": "shopify://shop_images/Black_Friday_Sale_at_Spectrum_Boutique.png",
-        "text": "Ending Soon!",
-        "phag": "<p>Our Black Friday Sale ends tonight! Shop our Sale section for discounts of up to 60% off select sex toy brands and styles. No code needed. <strong>See additional deals below!</strong><br/><br/><em><strong>See terms and addtional deals </strong></em><a href=\"/pages/coupons\" title=\"Coupons\"><em><strong>HERE</strong></em></a><em><strong>!</strong></em></p>",
+        "image": "shopify://shop_images/Le_Wand_on_Sale_at_Spectrum_Boutique.png",
+        "text": "Le Wand & Cowgirl & B-Vibe",
+        "phag": "<p>Take 20% off Le Wand, B-Vibe, and The Cowgirl and experience some of our best powerful vibrators and butt toys!&nbsp;</p><p><strong>Use code: COTR20</strong></p>",
         "clr": "#d2ffeb",
         "clr-text": "#00b9e2",
         "link-text": "Shop Sale",
-        "link": "shopify://collections/sale"
+        "link": "shopify://collections/cotr-sex-toys"
       }
     },
     "custom_multi_column_section_NTjk4K": {
