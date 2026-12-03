@@ -48,11 +48,11 @@
         "column_nNiD4c": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Snail_Vibe_Black_Friday_Sale_at_Spectrum_Boutique.png",
-            "heading": "S-Vibe Sale",
-            "description": "S-Vibe's unique sex toys that move with your body for all-over pleasure are 20% off thru 12/2 with code: SVIBEBFCM",
-            "link": "shopify://collections/s-vibe-sex-toys",
-            "button_text": "Shop S-Vibe"
+            "image": "shopify://shop_images/BLACK_FRIDAY_AND_CYBER_MONDAY_SALE_AT_SPECTRUM_BOUTIQUE.png",
+            "heading": "Gift Guides",
+            "description": "Trying to find the perfect sexy gift? Check out these top gift recommendations from our team of sex educators!",
+            "link": "shopify://pages/holiday-gift-guides",
+            "button_text": "Read Guides"
           }
         }
       },
