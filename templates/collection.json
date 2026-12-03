@@ -27,8 +27,8 @@
       "type": "main-collection",
       "settings": {
         "promoText": "",
-        "promotion2_head": "SALE ENDS TONIGHT!",
-        "promotion2_text": "<p>Our Black Friday Sale ends tonight! Don't miss your chance to save up to 60% on select items.</p>",
+        "promotion2_head": "On a budget?",
+        "promotion2_text": "<p>Shop our Sale section for discounted sex toys, up to 60% off! No code needed.</p>",
         "promo2btn_text": "Shop Sale",
         "promo2btn_url": "shopify://collections/sale",
         "show_sort_by": true,
