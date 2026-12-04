@@ -921,17 +921,23 @@ a,p,span,button{
   color: #FAF7F4;
 }
 
-.header__linklist-item--cta-under .header__linklist-link,
+/* Under $50 / Shop All — same CTA family as New / Best (no dark pills) */
+.header__linklist-item--cta-under .header__linklist-link {
+  background: #D0FFEC;
+  color: #037E99;
+  border-color: #D0FFEC;
+}
+
 .header__linklist-item--cta-shop-all .header__linklist-link {
   background: transparent;
-  color: #39153C;
-  border-color: rgba(57, 21, 60, 0.28);
+  color: #00B9E2;
+  border-color: #00B9E2;
 }
 
 .header__linklist-item--cta-under .header__linklist-link:hover,
 .header__linklist-item--cta-shop-all .header__linklist-link:hover {
-  background: #39153C;
-  border-color: #39153C;
+  background: #00B9E2;
+  border-color: #00B9E2;
   color: #FAF7F4;
 }
 
@@ -1189,11 +1195,16 @@ a,p,span,button{
   border-top-color: rgba(208, 255, 236, 0.9);
 }
 
-.mega-menu__inner--brands {
+.header__linklist .header__linklist-item .mega-menu.mega-menu--brands .mega-menu__inner--brands {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 22px;
+  width: 100%;
   max-height: min(72vh, 620px);
+  /* Kill theme grid-auto-flow: column that otherwise shrink-wraps children */
+  grid-auto-flow: row;
 }
 
 .mega-menu-brands__head {
@@ -1201,6 +1212,7 @@ a,p,span,button{
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
+  width: 100%;
 }
 
 .mega-menu-brands__eyebrow {
@@ -1252,8 +1264,14 @@ a,p,span,button{
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 12px;
+  width: 100%;
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.mega-menu-brands__item {
+  min-width: 0;
 }
 
 .mega-menu-brands__card {
@@ -1321,11 +1339,15 @@ a,p,span,button{
   border-top-color: rgba(174, 143, 233, 0.45);
 }
 
-.mega-menu__inner--learn {
+.header__linklist .header__linklist-item .mega-menu.mega-menu--learn .mega-menu__inner--learn {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 20px;
+  width: 100%;
   max-height: min(72vh, 560px);
+  grid-auto-flow: row;
 }
 
 .mega-menu-learn__eyebrow {
