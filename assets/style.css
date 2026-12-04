@@ -1702,10 +1702,10 @@ a,p,span,button{
   cursor: pointer;
 }
 
-/* Alt mobile nav: single-column list + full-width CTA pills */
+/* Alt mobile nav: CTA 2×2 grid on top, categories full-width below */
 #mobile-menu-drawer .mobile-nav--alt {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 4px 0 16px;
   align-items: stretch;
@@ -1721,6 +1721,11 @@ a,p,span,button{
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item:not(:last-child) {
   border-bottom: none;
+}
+
+/* Categories / Brands / Learn / Sale span full width */
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item:not(.mobile-nav__item--cta-new):not(.mobile-nav__item--cta-best):not(.mobile-nav__item--cta-under):not(.mobile-nav__item--cta-shop-all) {
+  grid-column: 1 / -1;
 }
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta,
@@ -1788,79 +1793,77 @@ a,p,span,button{
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .custom_btn_mobilemenu,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item > .mobile-nav__link {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border-radius: 40px;
-  font-weight: 600;
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item > .mobile-nav__link,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .cstm_menu_item .mobile-nav__link,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .custom_btn_mobilemenu_firstbtn {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  border-radius: 40px !important;
+  font-family: 'Lausanne', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  padding: 12px 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
   border: 1.5px solid transparent;
   background: transparent;
 }
 
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item > .mobile-nav__link {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border-radius: 40px;
-  font-weight: 600;
-  padding: 12px 16px !important;
-  border: 1.5px solid transparent;
-  width: 100% !important;
-}
-
+/* New Arrivals — mint fill */
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .custom_btn_mobilemenu,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new > .cstm_menu_item > .mobile-nav__link {
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new > .cstm_menu_item,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .cstm_menu_item .mobile-nav__link {
   background: #D0FFEC !important;
   color: #00B9E2 !important;
-  border-color: #D0FFEC !important;
+  border: 1.5px solid #D0FFEC !important;
 }
 
+/* Best Sellers — cyan outline */
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .custom_btn_mobilemenu,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best > .cstm_menu_item > .mobile-nav__link,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best > .cstm_menu_item,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .cstm_menu_item .mobile-nav__link {
   background: transparent !important;
   color: #00B9E2 !important;
-  border: 1px solid #00B9E2 !important;
-  border-radius: 40px !important;
-  justify-content: center !important;
-  text-align: center !important;
-  font-weight: 600 !important;
-  padding: 12px 16px !important;
-  width: 100% !important;
+  border: 1.5px solid #00B9E2 !important;
 }
 
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale > .cstm_menu_item > .mobile-nav__link,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .cstm_menu_item .mobile-nav__link {
-  background: #AE8FE9 !important;
-  color: #FAF7F4 !important;
-  border-color: #AE8FE9 !important;
-}
-
+/* Under $50 — mint fill */
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .custom_btn_mobilemenu,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under > .cstm_menu_item > .mobile-nav__link,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under > .cstm_menu_item,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .cstm_menu_item .mobile-nav__link {
   background: #D0FFEC !important;
   color: #037E99 !important;
-  border-color: #D0FFEC !important;
+  border: 1.5px solid #D0FFEC !important;
 }
 
+/* Shop All — cyan outline */
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .custom_btn_mobilemenu,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all > .cstm_menu_item > .mobile-nav__link,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all > .cstm_menu_item,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .cstm_menu_item .mobile-nav__link {
   background: transparent !important;
   color: #00B9E2 !important;
   border: 1.5px solid #00B9E2 !important;
 }
 
-/* CTA order: New / Best / Under $50 / Shop All on top, Sale at bottom */
+/* Sale — purple, full width at bottom */
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu_firstbtn,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale > .cstm_menu_item,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .cstm_menu_item .mobile-nav__link {
+  background: #AE8FE9 !important;
+  color: #FAF7F4 !important;
+  border: 1.5px solid #AE8FE9 !important;
+}
+
+/* CTA order in 2×2: New | Best / Under | Shop All, Sale last */
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new {
   order: -4;
 }
@@ -1879,6 +1882,7 @@ a,p,span,button{
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale {
   order: 100;
+  grid-column: 1 / -1;
 }
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .mobile-nav__toggle {
@@ -1900,30 +1904,6 @@ a,p,span,button{
   background: rgba(0, 185, 226, 0.06);
   width: 100% !important;
   box-sizing: border-box;
-}
-
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .cstm_menu_item .mobile-nav__link {
-  border: 1.5px solid transparent !important;
-  border-radius: 40px;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  width: 100% !important;
-  max-width: 100% !important;
-  flex: 1 1 100% !important;
-  box-sizing: border-box;
-}
-
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .cstm_menu_item .mobile-nav__link {
-  background: #D0FFEC !important;
-  color: #00B9E2 !important;
-  border-color: #D0FFEC !important;
-}
-
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .cstm_menu_item .mobile-nav__link {
-  background: #AE8FE9 !important;
-  color: #FAF7F4 !important;
-  border-color: #AE8FE9 !important;
 }
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item:has(> .collapsible[open]) > .custom_btn_mobilemenu {
