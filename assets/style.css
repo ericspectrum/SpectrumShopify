@@ -579,7 +579,7 @@ a,p,span,button{
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding-block: calc(18px - var(--reduce-header-padding, 0) * 6px);
+    padding-block: calc(12px - var(--reduce-header-padding, 0) * 6px);
   }
 
   .header-top-bar__slot {
@@ -613,10 +613,38 @@ a,p,span,button{
   }
 
   .header-top-bar .header__secondary-links--top-bar {
+    display: flex;
+    align-items: center;
     flex: 0 0 auto !important;
     max-width: none !important;
     margin: 0 !important;
     color: #fff;
+  }
+
+  .header-top-bar .header__icon-list {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: auto;
+    line-height: 0;
+  }
+
+  .header-top-bar .header__icon-wrapper {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 24px;
+    height: 24px;
+    line-height: 0;
+    overflow: visible;
+  }
+
+  .header-top-bar .header__icon-wrapper svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
   }
 
   /* Blue icon strokes → white on cyan announcement bar */
@@ -633,6 +661,11 @@ a,p,span,button{
   .header-top-bar .header__cart-count {
     background: #fff;
     color: #00b9e2;
+  }
+
+  .header-top-bar .header__cart-count--floating {
+    top: -7px;
+    right: -10px;
   }
 
   /* Hide header logo + actions on desktop (duplicated in top bar) */
@@ -2000,7 +2033,7 @@ a,p,span,button{
   .header-top-bar .cstm_acct_icon,
   .header-top-bar .cstm_wishList_icon,
   .header-top-bar .cstm_search_icon {
-    display: block !important;
+    display: inline-flex !important;
   }
 }
 
