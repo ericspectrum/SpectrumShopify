@@ -27,6 +27,10 @@
           {%- assign nav_cta_class = 'mobile-nav__item--cta mobile-nav__item--cta-best' -%}
         {%- elsif link_title_downcase == 'sale' -%}
           {%- assign nav_cta_class = 'mobile-nav__item--cta mobile-nav__item--cta-sale' -%}
+        {%- elsif link_title_downcase == 'under $50' -%}
+          {%- assign nav_cta_class = 'mobile-nav__item--cta mobile-nav__item--cta-under' -%}
+        {%- elsif link_title_downcase == 'shop all' -%}
+          {%- assign nav_cta_class = 'mobile-nav__item--cta mobile-nav__item--cta-shop-all' -%}
         {%- endif -%}
 
         {%- for block in section.blocks -%}
