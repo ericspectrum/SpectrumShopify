@@ -708,13 +708,12 @@ a,p,span,button{
   .shopify-section--header .header .header__inline-navigation .header__linklist {
     display: flex;
     flex: 1 1 auto;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-start;
     width: auto !important;
     max-width: 100% !important;
     column-gap: 14px;
-    row-gap: 10px;
     overflow: visible;
   }
 
@@ -722,7 +721,7 @@ a,p,span,button{
     margin-inline-start: 0;
   }
 
-  /* Keep items static so .mega-menu (absolute, width 100%) anchors to the sticky header section */
+  /* Keep items static so .mega-menu anchors to the header section (full width under nav) */
   .shopify-section--header .header .header__linklist-item {
     position: static;
     flex: 0 1 auto;
@@ -731,10 +730,10 @@ a,p,span,button{
   }
 
   .shopify-section--header .header .header__linklist-item .mega-menu {
+    top: 100%;
     left: 0;
     right: 0;
     width: 100%;
-    /* Sit above the other nav row so cursor can reach the panel from row 1 */
     z-index: 6;
   }
 
@@ -763,6 +762,16 @@ a,p,span,button{
 @media screen and (max-width: 999px) {
   .header-top-bar {
     display: block;
+    width: 100%;
+    background: rgb(var(--section-background));
+  }
+
+  /* Full-bleed blue bar — ignore global .container padding on mobile */
+  .header-top-bar > .container {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
   }
 
   .header-top-bar__slot {
@@ -777,7 +786,7 @@ a,p,span,button{
 
 .header__inline-navigation .header__linklist {
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   column-gap: 0;
   min-width: 0;
   max-width: 100%;
@@ -1260,7 +1269,8 @@ a,p,span,button{
 
 .mega-menu-brands__copy {
   margin: 0;
-  max-width: 42ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: 'Lausanne', sans-serif;
   font-size: 14px;
   line-height: 1.45;
