@@ -1914,7 +1914,23 @@ a,p,span,button{
   order: -1;
 }
 
+/* Sale label centered across full width; + sits absolute on the right */
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale > .custom_btn_mobilemenu {
+  position: relative;
+  justify-content: center;
+}
+
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu_firstbtn {
+  flex: 0 1 auto;
+  width: auto !important;
+  padding-inline: 40px !important; /* keep label clear of the + */
+}
+
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .mobile-nav__toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
   color: #FAF7F4;
 }
 
