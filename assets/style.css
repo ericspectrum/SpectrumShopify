@@ -1405,7 +1405,8 @@ a,p,span,button{
 
 .mega-menu-learn__copy {
   margin: 0;
-  max-width: 48ch;
+  max-width: none;
+  white-space: nowrap;
   font-family: 'Lausanne', sans-serif;
   font-size: 14px;
   line-height: 1.45;
