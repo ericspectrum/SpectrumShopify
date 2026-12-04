@@ -86,6 +86,25 @@
         "button_text_color": "rgba(0,0,0,0)"
       }
     },
+    "rich_text_bXHDLr": {
+      "type": "rich-text",
+      "settings": {
+        "show_socialIcon": false,
+        "subheading": "",
+        "title": "EVOLVED20",
+        "content": "<p>All Evolved sex toys, including Gender X and Playboy Pleasure are 20% off thru December!&nbsp;</p><p><strong>Use code: EVOLVED20&nbsp;</strong></p><p><em>Terms: Offer ends 12/31/26 at 11:59pm ET. Cannot be combined with other promotions or used on already discounted items.</em></p>",
+        "button_text": "APPLY EVOLVED20",
+        "button_link": "https://spectrumboutique.com/discount/Evolved20?redirect=%2Fcollections%2Fevolved-sex-toys",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
     "rich_text_tGJ7rm": {
       "type": "rich-text",
       "settings": {
@@ -254,6 +273,7 @@
     "rich_text_ciKkgX",
     "rich_text_cqHJPm",
     "rich_text_nVndH4",
+    "rich_text_bXHDLr",
     "rich_text_tGJ7rm",
     "rich_text_9tBFfP",
     "gallery_Lj4wWU",
