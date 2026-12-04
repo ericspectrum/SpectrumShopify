@@ -100,54 +100,167 @@
           {%- endif -%}
         </a>
 
-        {%- comment -%}
-          Always use mega-menu panel for items with children (not the simple nav-dropdown).
-          Manual image cards from blocks win; otherwise desktop auto-loads top products.
-        {%- endcomment -%}
         {%- if link.links.size > 0 or mega_menu_images != blank -%}
-          <div hidden id="desktop-menu-{{ forloop.index }}" class="mega-menu" {% if mega_menu_block != '' %}{{ mega_menu_block.shopify_attributes }}{% endif %}>
-            <div class="container">
-              <div class="mega-menu__inner {% if images_count == 0 %}mega-menu__inner--with-products{% endif %}">
-                {%- if mega_menu_block != '' and mega_menu_block.settings.images_position == 'left' and mega_menu_images != blank -%}
-                  <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
-                    {{- mega_menu_images -}}
+          {%- if link_title_downcase == 'brands' -%}
+            <div hidden id="desktop-menu-{{ forloop.index }}" class="mega-menu mega-menu--brands" {% if mega_menu_block != '' %}{{ mega_menu_block.shopify_attributes }}{% endif %}>
+              <div class="container">
+                <div class="mega-menu__inner mega-menu__inner--brands">
+                  <div class="mega-menu-brands__head">
+                    <div class="mega-menu-brands__intro">
+                      <p class="mega-menu-brands__eyebrow">Shop by brand</p>
+                      <p class="mega-menu-brands__copy">Explore the makers we carry — from everyday essentials to specialty favorites.</p>
+                    </div>
+                    {%- if link.url != blank and link.url != '#' -%}
+                      <a href="{{ link.url }}" class="mega-menu-brands__all">
+                        <span>All Brands</span>
+                        <span class="mega-menu-brands__all-icon" aria-hidden="true">{% render 'icon' with 'nav-arrow-right-small' %}</span>
+                      </a>
+                    {%- endif -%}
                   </div>
-                {%- endif -%}
 
-                {%- if link.links.size > 0 -%}
-                  <div class="mega-menu__columns-wrapper">
+                  <ul class="mega-menu-brands__grid list--unstyled" role="list">
                     {%- for sub_link in link.links -%}
-                      <div class="mega-menu__column">
+                      {%- assign sub_title_downcase = sub_link.title | strip | downcase -%}
+                      {%- if sub_title_downcase == 'all brands' or sub_title_downcase == 'shop all brands' -%}
+                        {%- continue -%}
+                      {%- endif -%}
+
+                      {%- assign brand_collection = nil -%}
+                      {%- if sub_link.type == 'collection_link' and sub_link.object != blank -%}
+                        {%- assign brand_collection = sub_link.object -%}
+                      {%- elsif sub_link.url contains '/collections/' -%}
+                        {%- assign brand_handle = sub_link.url | split: '/collections/' | last | split: '/' | first | split: '?' | first -%}
+                        {%- assign brand_collection = collections[brand_handle] -%}
+                      {%- endif -%}
+
+                      <li class="mega-menu-brands__item">
                         {%- if sub_link.url == blank or sub_link.url == '#' -%}
-                          <span class="mega-menu__title heading heading--small">{{ sub_link.title }}</span>
+                          <span class="mega-menu-brands__card mega-menu-brands__card--disabled">
+                            <span class="mega-menu-brands__media">
+                              <span class="mega-menu-brands__initial" aria-hidden="true">{{ sub_link.title | slice: 0 }}</span>
+                            </span>
+                            <span class="mega-menu-brands__name">{{ sub_link.title }}</span>
+                          </span>
                         {%- else -%}
-                          <a href="{{ sub_link.url }}" class="mega-menu__title heading heading--small">{{ sub_link.title }}</a>
+                          <a href="{{ sub_link.url }}" class="mega-menu-brands__card">
+                            <span class="mega-menu-brands__media">
+                              {%- if brand_collection != blank and brand_collection.image != blank -%}
+                                {{ brand_collection.image | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '96px', widths: '96,144,240', class: 'mega-menu-brands__image', alt: brand_collection.title }}
+                              {%- else -%}
+                                <span class="mega-menu-brands__initial" aria-hidden="true">{{ sub_link.title | slice: 0 }}</span>
+                              {%- endif -%}
+                            </span>
+                            <span class="mega-menu-brands__name">{{ sub_link.title }}</span>
+                          </a>
                         {%- endif -%}
-
-                        {%- if sub_link.links.size > 0 -%}
-                          <ul class="linklist list--unstyled" role="list">
-                            {%- for sub_sub_link in sub_link.links -%}
-                              <li class="linklist__item">
-                                <a href="{{ sub_sub_link.url }}" class="link--faded">{{ sub_sub_link.title }}</a>
-                              </li>
-                            {%- endfor -%}
-                          </ul>
-                        {%- endif -%}
-                      </div>
+                      </li>
                     {%- endfor -%}
-                  </div>
-                {%- endif -%}
-
-                {%- if mega_menu_block != '' and mega_menu_block.settings.images_position != 'left' and mega_menu_images != blank -%}
-                  <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
-                    {{- mega_menu_images -}}
-                  </div>
-                {%- elsif images_count == 0 -%}
-                  {%- render 'mega-menu-products', link: link -%}
-                {%- endif -%}
+                  </ul>
+                </div>
               </div>
             </div>
-          </div>
+
+          {%- elsif link_title_downcase == 'learn' -%}
+            <div hidden id="desktop-menu-{{ forloop.index }}" class="mega-menu mega-menu--learn" {% if mega_menu_block != '' %}{{ mega_menu_block.shopify_attributes }}{% endif %}>
+              <div class="container">
+                <div class="mega-menu__inner mega-menu__inner--learn">
+                  <div class="mega-menu-learn__head">
+                    <p class="mega-menu-learn__eyebrow">Learn</p>
+                    <p class="mega-menu-learn__copy">Guides, journal stories, and resources to shop with confidence.</p>
+                  </div>
+
+                  <div class="mega-menu-learn__layout">
+                    <ul class="mega-menu-learn__list list--unstyled" role="list">
+                      {%- for sub_link in link.links -%}
+                        {%- assign sub_title_downcase = sub_link.title | strip | downcase -%}
+                        {%- assign learn_kind = 'guide' -%}
+                        {%- if sub_title_downcase contains 'journal' -%}
+                          {%- assign learn_kind = 'journal' -%}
+                        {%- elsif sub_title_downcase == 'books' or sub_title_downcase contains 'book' -%}
+                          {%- assign learn_kind = 'books' -%}
+                        {%- elsif sub_title_downcase contains 'guides' and sub_title_downcase == 'spectrum guides' -%}
+                          {%- assign learn_kind = 'guides' -%}
+                        {%- endif -%}
+
+                        <li class="mega-menu-learn__item mega-menu-learn__item--{{ learn_kind }}">
+                          {%- if sub_link.url == blank or sub_link.url == '#' -%}
+                            <span class="mega-menu-learn__card">
+                              <span class="mega-menu-learn__label">{{ sub_link.title }}</span>
+                            </span>
+                          {%- else -%}
+                            <a href="{{ sub_link.url }}" class="mega-menu-learn__card">
+                              <span class="mega-menu-learn__label">{{ sub_link.title }}</span>
+                              <span class="mega-menu-learn__arrow" aria-hidden="true">{% render 'icon' with 'nav-arrow-right-small' %}</span>
+                            </a>
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+
+                    {%- if link.url != blank and link.url != '#' -%}
+                      <aside class="mega-menu-learn__aside">
+                        <p class="mega-menu-learn__aside-title">Start here</p>
+                        <p class="mega-menu-learn__aside-text">Browse the Spectrum Journal for new stories, or jump into a focused buying guide.</p>
+                        <a href="{{ link.url }}" class="mega-menu-learn__aside-cta">
+                          <span>Explore Learn</span>
+                          <span aria-hidden="true">{% render 'icon' with 'nav-arrow-right-small' %}</span>
+                        </a>
+                      </aside>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          {%- else -%}
+            {%- comment -%}
+              Default mega panel for remaining top-nav items with children.
+              Manual image cards from blocks win; otherwise desktop auto-loads top products.
+            {%- endcomment -%}
+            <div hidden id="desktop-menu-{{ forloop.index }}" class="mega-menu" {% if mega_menu_block != '' %}{{ mega_menu_block.shopify_attributes }}{% endif %}>
+              <div class="container">
+                <div class="mega-menu__inner {% if images_count == 0 %}mega-menu__inner--with-products{% endif %}">
+                  {%- if mega_menu_block != '' and mega_menu_block.settings.images_position == 'left' and mega_menu_images != blank -%}
+                    <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
+                      {{- mega_menu_images -}}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if link.links.size > 0 -%}
+                    <div class="mega-menu__columns-wrapper">
+                      {%- for sub_link in link.links -%}
+                        <div class="mega-menu__column">
+                          {%- if sub_link.url == blank or sub_link.url == '#' -%}
+                            <span class="mega-menu__title heading heading--small">{{ sub_link.title }}</span>
+                          {%- else -%}
+                            <a href="{{ sub_link.url }}" class="mega-menu__title heading heading--small">{{ sub_link.title }}</a>
+                          {%- endif -%}
+
+                          {%- if sub_link.links.size > 0 -%}
+                            <ul class="linklist list--unstyled" role="list">
+                              {%- for sub_sub_link in sub_link.links -%}
+                                <li class="linklist__item">
+                                  <a href="{{ sub_sub_link.url }}" class="link--faded">{{ sub_sub_link.title }}</a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- endif -%}
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if mega_menu_block != '' and mega_menu_block.settings.images_position != 'left' and mega_menu_images != blank -%}
+                    <div class="mega-menu__images-wrapper {% if images_count >= 3 %}mega-menu__images-wrapper--tight{% endif %}">
+                      {{- mega_menu_images -}}
+                    </div>
+                  {%- elsif images_count == 0 -%}
+                    {%- render 'mega-menu-products', link: link -%}
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
         {%- endif -%}
       </li>
     {%- endfor -%}
