@@ -1791,16 +1791,33 @@ a,p,span,button{
   padding-inline-end: 4px;
 }
 
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .custom_btn_mobilemenu,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item > .mobile-nav__link,
+/* CTA shell (one border only — on wrapper, not on inner link) */
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .custom_btn_mobilemenu,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border-radius: 40px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 1.5px solid transparent;
+  background: transparent;
+  overflow: hidden;
+}
+
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .custom_btn_mobilemenu_firstbtn,
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .cstm_menu_item .mobile-nav__link,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta .custom_btn_mobilemenu_firstbtn {
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta > .cstm_menu_item > .mobile-nav__link {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
   text-align: center !important;
+  border: 0 !important;
   border-radius: 40px !important;
+  background: transparent !important;
+  box-shadow: none !important;
   font-family: 'Lausanne', sans-serif !important;
   font-size: 14px !important;
   font-weight: 600 !important;
@@ -1809,67 +1826,84 @@ a,p,span,button{
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-  border: 1.5px solid transparent;
-  background: transparent;
 }
 
 /* New Arrivals — mint fill */
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .custom_btn_mobilemenu,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new > .cstm_menu_item,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .cstm_menu_item .mobile-nav__link {
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new > .custom_btn_mobilemenu,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new > .cstm_menu_item {
   background: #D0FFEC !important;
-  color: #00B9E2 !important;
   border: 1.5px solid #D0FFEC !important;
+}
+
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .custom_btn_mobilemenu_firstbtn,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new .cstm_menu_item .mobile-nav__link {
+  color: #00B9E2 !important;
 }
 
 /* Best Sellers — cyan outline */
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .custom_btn_mobilemenu,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best > .cstm_menu_item,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .cstm_menu_item .mobile-nav__link {
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best > .custom_btn_mobilemenu,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best > .cstm_menu_item {
   background: transparent !important;
-  color: #00B9E2 !important;
   border: 1.5px solid #00B9E2 !important;
+}
+
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .custom_btn_mobilemenu_firstbtn,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best .cstm_menu_item .mobile-nav__link {
+  color: #00B9E2 !important;
 }
 
 /* Under $50 — mint fill */
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .custom_btn_mobilemenu,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under > .cstm_menu_item,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .cstm_menu_item .mobile-nav__link {
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under > .custom_btn_mobilemenu,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under > .cstm_menu_item {
   background: #D0FFEC !important;
-  color: #037E99 !important;
   border: 1.5px solid #D0FFEC !important;
 }
 
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .custom_btn_mobilemenu_firstbtn,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under .cstm_menu_item .mobile-nav__link {
+  color: #037E99 !important;
+}
+
 /* Shop All — cyan outline */
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .custom_btn_mobilemenu,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all > .cstm_menu_item,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .cstm_menu_item .mobile-nav__link {
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all > .custom_btn_mobilemenu,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all > .cstm_menu_item {
   background: transparent !important;
-  color: #00B9E2 !important;
   border: 1.5px solid #00B9E2 !important;
 }
 
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .custom_btn_mobilemenu_firstbtn,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all .cstm_menu_item .mobile-nav__link {
+  color: #00B9E2 !important;
+}
+
 /* Sale — purple, full width at bottom */
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu_firstbtn,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale > .cstm_menu_item,
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .cstm_menu_item .mobile-nav__link {
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale > .custom_btn_mobilemenu,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale > .cstm_menu_item {
   background: #AE8FE9 !important;
-  color: #FAF7F4 !important;
   border: 1.5px solid #AE8FE9 !important;
 }
 
-/* CTA order in 2×2: New | Best / Under | Shop All, Sale last */
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .custom_btn_mobilemenu_firstbtn,
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .cstm_menu_item .mobile-nav__link {
+  color: #FAF7F4 !important;
+}
+
+/* CTA order:
+   New | Best
+   ===== Sale (2 cols) =====
+   Under $50 | Shop All
+*/
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-new {
-  order: -4;
+  order: -5;
 }
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-best {
+  order: -4;
+}
+
+#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale {
   order: -3;
+  grid-column: 1 / -1;
 }
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-under {
@@ -1878,11 +1912,6 @@ a,p,span,button{
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-shop-all {
   order: -1;
-}
-
-#mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale {
-  order: 100;
-  grid-column: 1 / -1;
 }
 
 #mobile-menu-drawer .mobile-nav--alt > .mobile-nav__item--cta-sale .mobile-nav__toggle {
