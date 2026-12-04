@@ -50,14 +50,13 @@
     },
     "rich_text_cqHJPm": {
       "type": "rich-text",
-      "disabled": true,
       "settings": {
         "show_socialIcon": false,
         "subheading": "",
-        "title": "BESTSHOT",
-        "content": "<p>Take 30% off all <strong>Shots sex toys</strong> thru the month of October and get to know one of our favorite, most unique sex toy brands!</p><p><strong>Use code: BESTSHOT</strong></p><p><em>Terms: Offer ends 10/31/26 at 11:59pm ET. Cannot be combined with other promotions or used on already discounted items.</em></p>",
-        "button_text": "APPLY BESTSHOT",
-        "button_link": "https://spectrumboutique.com/discount/BestShot?redirect=%2Fcollections%2Fshots-sex-toys",
+        "title": "ICYMI",
+        "content": "<p>Did you miss our Black Friday Sale? We've got you covered! Take 20% off almost everything thru Sunday!</p><p><strong>Use code: ICYMI</strong></p><p><em>Terms: Offer ends 12/6/26 at 11:59pm ET. Cannot be combined with other promotions or used on already discounted items. Excludes We-Vibe and Womanizer.</em></p>",
+        "button_text": "APPLY ICYMI",
+        "button_link": "https://spectrumboutique.com/discount/ICYMI?redirect=%2Fcollections%2Fall",
         "background_type": "full_width",
         "text_width": "medium",
         "text_position": "center",
