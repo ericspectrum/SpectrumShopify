@@ -27,6 +27,7 @@
       "blocks": {
         "column_LciBjT": {
           "type": "column",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/In_Case_You_Missed_It_Sale.png",
             "heading": "Sitewide Sale",
