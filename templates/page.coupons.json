@@ -48,25 +48,6 @@
         "button_text_color": "rgba(0,0,0,0)"
       }
     },
-    "rich_text_cqHJPm": {
-      "type": "rich-text",
-      "settings": {
-        "show_socialIcon": false,
-        "subheading": "",
-        "title": "ICYMI",
-        "content": "<p>Did you miss our Black Friday Sale? We've got you covered! Take 20% off almost everything thru Sunday!</p><p><strong>Use code: ICYMI</strong></p><p><em>Terms: Offer ends 12/6/26 at 11:59pm ET. Cannot be combined with other promotions or used on already discounted items. Excludes We-Vibe and Womanizer.</em></p>",
-        "button_text": "APPLY ICYMI",
-        "button_link": "https://spectrumboutique.com/discount/ICYMI?redirect=%2Fcollections%2Fall",
-        "background_type": "full_width",
-        "text_width": "medium",
-        "text_position": "center",
-        "text_alignment": "left",
-        "background": "rgba(0,0,0,0)",
-        "text_color": "rgba(0,0,0,0)",
-        "button_background": "rgba(0,0,0,0)",
-        "button_text_color": "rgba(0,0,0,0)"
-      }
-    },
     "rich_text_nVndH4": {
       "type": "rich-text",
       "settings": {
@@ -290,7 +271,6 @@
     "main",
     "simple_image_with_text_QnRnQx",
     "rich_text_ciKkgX",
-    "rich_text_cqHJPm",
     "rich_text_nVndH4",
     "rich_text_bXHDLr",
     "rich_text_Dwafai",
