@@ -199,6 +199,7 @@
         },
         "block_rdYfyh": {
           "type": "block",
+          "disabled": true,
           "settings": {
             "link_text": "Black Friday Sale",
             "septer": true
