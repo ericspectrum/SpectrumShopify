@@ -14,10 +14,10 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "message_qQkEad": {
+        "message_fVaJNn": {
           "type": "message",
           "settings": {
-            "text": "ON A BUDGET? EXPLORE ALL SALES AND PROMOTIONS!",
+            "text": "ORDER BY NOON ET ON 12/21 WITH EXPRESS SHIPPING FOR XMAS DELIVERY IN THE USA",
             "announceUrl": "shopify://pages/coupons",
             "learn_more_text": "Learn more",
             "title": "",
@@ -26,10 +26,10 @@
             "button_link": ""
           }
         },
-        "message_fVaJNn": {
+        "message_qQkEad": {
           "type": "message",
           "settings": {
-            "text": "ORDER BY NOON ET ON 12/21 WITH EXPRESS SHIPPING FOR XMAS DELIVERY IN THE USA",
+            "text": "ON A BUDGET? EXPLORE ALL SALES AND PROMOTIONS!",
             "announceUrl": "shopify://pages/coupons",
             "learn_more_text": "Learn more",
             "title": "",
@@ -64,8 +64,8 @@
         }
       },
       "block_order": [
-        "message_qQkEad",
         "message_fVaJNn",
+        "message_qQkEad",
         "message_F8jnpi",
         "message_qcfbRX"
       ],
