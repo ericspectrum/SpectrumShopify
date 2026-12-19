@@ -13,9 +13,9 @@
       "type": "Custom_Banner_Section",
       "custom_css": [],
       "settings": {
-        "image": "shopify://shop_images/Dec_26_Main_Hero_1.png",
-        "text": "Our Gift to You",
-        "phag": "<p>'Tis the season for giving.. and receiving!&nbsp;</p><p><strong>Spend $100 or more and receive a FREE $10–$60 gift card.</strong> The more you give, the more you get.</p><p></p><p><em>For instructions, promo codes, and terms, click </em><a href=\"/pages/coupons\" title=\"Coupons\"><em><strong>here</strong></em></a><em>.</em></p>",
+        "image": "shopify://shop_images/Last_Minute_Sale_at_Spectrum_Boutique.png",
+        "text": "Flash Sale!",
+        "phag": "<p>There's still time to shop (and save) on sexy gifts. Save 20% sitewide thru Monday 12/21 at noon ET.</p><p><strong>Use code: LASTMINUTE&nbsp;</strong></p><p><em>Offer ends at noon ET on Monday 12/21. Excludes We-Vibe & Womanizer. See terms*</em></p>",
         "clr": "#d2ffeb",
         "clr-text": "#00b9e2",
         "link-text": "Shop All Toys",
@@ -25,16 +25,6 @@
     "custom_multi_column_section_NTjk4K": {
       "type": "Custom_MultiColumn_Section",
       "blocks": {
-        "column_LciBjT": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/December_Gift_Card_Promo.png",
-            "heading": "Free Gift!",
-            "description": "'Tis the season for giving.. and receiving! Spend $100 or more and receive a FREE $10–$60 gift card. The more you give, the more you get.",
-            "link": "shopify://pages/coupons",
-            "button_text": "Learn More"
-          }
-        },
         "column_Acpwkb": {
           "type": "column",
           "settings": {
@@ -43,16 +33,6 @@
             "description": "COTR Brands including Le Wand, B-Vibe, and The Cowgirl are 20% off all month. Use code: COTR20 at checkout.",
             "link": "shopify://collections/cotr-sex-toys",
             "button_text": "Shop COTR"
-          }
-        },
-        "column_nNiD4c": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/BLACK_FRIDAY_AND_CYBER_MONDAY_SALE_AT_SPECTRUM_BOUTIQUE.png",
-            "heading": "Gift Guides",
-            "description": "Trying to find the perfect sexy gift? Check out these top gift recommendations from our team of sex educators!",
-            "link": "shopify://pages/holiday-gift-guides",
-            "button_text": "Read Guides"
           }
         },
         "column_Dmp3qE": {
@@ -64,13 +44,34 @@
             "link": "shopify://collections/evolved-sex-toys",
             "button_text": "Shop Evolved"
           }
+        },
+        "column_LciBjT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/December_Gift_Card_Promo.png",
+            "heading": "Free Gift!",
+            "description": "'Tis the season for giving.. and receiving! Spend $100 or more and receive a FREE $10–$60 gift card. The more you give, the more you get.",
+            "link": "shopify://pages/coupons",
+            "button_text": "Learn More"
+          }
+        },
+        "column_nNiD4c": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/BLACK_FRIDAY_AND_CYBER_MONDAY_SALE_AT_SPECTRUM_BOUTIQUE.png",
+            "heading": "Gift Guides",
+            "description": "Trying to find the perfect sexy gift? Check out these top gift recommendations from our team of sex educators!",
+            "link": "shopify://pages/holiday-gift-guides",
+            "button_text": "Read Guides"
+          }
         }
       },
       "block_order": [
-        "column_LciBjT",
         "column_Acpwkb",
-        "column_nNiD4c",
-        "column_Dmp3qE"
+        "column_Dmp3qE",
+        "column_LciBjT",
+        "column_nNiD4c"
       ],
       "settings": {
         "image": "shopify://shop_images/Blush_Banner_1.png",
