@@ -15,7 +15,7 @@
       "settings": {
         "image": "shopify://shop_images/Last_Minute_Sale_at_Spectrum_Boutique.png",
         "text": "Flash Sale!",
-        "phag": "<p>There's still time to shop (and save) on sexy gifts. Save 20% sitewide thru Monday 12/21 at noon ET.</p><p><strong>Use code: LASTMINUTE&nbsp;</strong></p><p><em>Offer ends at noon ET on Monday 12/21. Excludes We-Vibe & Womanizer. See terms*</em></p>",
+        "phag": "<p>There's still time to shop (and save) on sexy gifts. Save 20% sitewide thru Monday 12/21 at noon ET.</p><p><strong>Use code: LASTMINUTE&nbsp;</strong></p><h5><em>Offer ends at noon ET on Monday 12/21. Excludes We-Vibe & Womanizer. </em><a href=\"/pages/coupons\" target=\"_blank\" title=\"Coupons\"><em>See terms*</em></a></h5>",
         "clr": "#d2ffeb",
         "clr-text": "#00b9e2",
         "link-text": "Shop All Toys",
