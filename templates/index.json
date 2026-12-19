@@ -27,13 +27,12 @@
       "blocks": {
         "column_LciBjT": {
           "type": "column",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/In_Case_You_Missed_It_Sale.png",
-            "heading": "Sitewide Sale",
-            "description": "Did you miss our Black Friday Sale? We've got you! Take 20% off everything (except We-Vibe and Womanizer) thru Sunday with code: ICYMI",
-            "link": "shopify://collections/all",
-            "button_text": "Shop Toys"
+            "image": "shopify://shop_images/December_Gift_Card_Promo.png",
+            "heading": "Free Gift!",
+            "description": "'Tis the season for giving.. and receiving! Spend $100 or more and receive a FREE $10–$60 gift card. The more you give, the more you get.",
+            "link": "shopify://pages/coupons",
+            "button_text": "Learn More"
           }
         },
         "column_Acpwkb": {
