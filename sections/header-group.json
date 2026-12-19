@@ -26,6 +26,18 @@
             "button_link": ""
           }
         },
+        "message_fVaJNn": {
+          "type": "message",
+          "settings": {
+            "text": "ORDER BY NOON ET ON 12/21 WITH EXPRESS SHIPPING FOR XMAS DELIVERY IN THE US.",
+            "announceUrl": "shopify://pages/coupons",
+            "learn_more_text": "Learn more",
+            "title": "",
+            "content": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
         "message_F8jnpi": {
           "type": "message",
           "settings": {
@@ -53,6 +65,7 @@
       },
       "block_order": [
         "message_qQkEad",
+        "message_fVaJNn",
         "message_F8jnpi",
         "message_qcfbRX"
       ],
