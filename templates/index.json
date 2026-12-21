@@ -13,9 +13,9 @@
       "type": "Custom_Banner_Section",
       "custom_css": [],
       "settings": {
-        "image": "shopify://shop_images/Last_Minute_Sale_at_Spectrum_Boutique.png",
-        "text": "Flash Sale!",
-        "phag": "<p>There's still time to shop (and save) on sexy gifts. Save 20% sitewide thru Monday 12/21 at noon ET.</p><p><strong>Use code: LASTMINUTE&nbsp;</strong></p><h5><em>Offer ends at noon ET on Monday 12/21. Excludes We-Vibe & Womanizer. </em><a href=\"/pages/coupons\" target=\"_blank\" title=\"Coupons\"><em>See terms*</em></a></h5>",
+        "image": "shopify://shop_images/Dec_26_Main_Hero_1.png",
+        "text": "Free Gift",
+        "phag": "<p>'Tis the season for giving.. and receiving!&nbsp;Spend $100 or more and receive a FREE $10–$60 gift card. The more you give, the more you get.</p><p><em><strong>See terms, codes, and instructions </strong></em><a href=\"/pages/coupons\" title=\"Coupons\"><em><strong>here</strong></em></a><em><strong>.</strong></em></p>",
         "clr": "#d2ffeb",
         "clr-text": "#00b9e2",
         "link-text": "Shop All Toys",
@@ -47,6 +47,7 @@
         },
         "column_LciBjT": {
           "type": "column",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/December_Gift_Card_Promo_74c8bbef-bfbc-4ae5-a5fd-08a123871347.png",
             "heading": "Free Gift!",
@@ -57,7 +58,6 @@
         },
         "column_nNiD4c": {
           "type": "column",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/BLACK_FRIDAY_AND_CYBER_MONDAY_SALE_AT_SPECTRUM_BOUTIQUE.png",
             "heading": "Gift Guides",
