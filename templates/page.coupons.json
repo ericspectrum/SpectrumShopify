@@ -34,6 +34,25 @@
       "settings": {
         "show_socialIcon": false,
         "subheading": "",
+        "title": "unboxing",
+        "content": "<p>TODAY ONLY: Take 25% off (almost) everything.</p><p><strong>USE CODE: UNBOXING</strong></p><p><em>Terms: Offer ends 12/26/26 at 11:59pm ET. Cannot be combined with other promotions or used on already discounted items. Excludes We-Vibe and Womanizer.</em></p>",
+        "button_text": "apply unboxing",
+        "button_link": "https://spectrumboutique.com/discount/unboxing?redirect=%2Fcollections%2Fall",
+        "background_type": "full_width",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "left",
+        "background": "rgba(0,0,0,0)",
+        "text_color": "rgba(0,0,0,0)",
+        "button_background": "rgba(0,0,0,0)",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "rich_text_qqEPBz": {
+      "type": "rich-text",
+      "settings": {
+        "show_socialIcon": false,
+        "subheading": "",
         "title": "free gift card promo",
         "content": "<p>From December 4th thru December 31st, 2026, you can receive a free gift card to use on your next purchase (or share with a friend!) when you spend $100 or more. The value of the gift card depends on the amount you spend. <strong>To get this deal, you must add a gift card in the correct amount to your shopping cart, then add the corresponding promo code at checkout.</strong></p><ul><li>Spend $100, receive a $10 gift card. Use promo code: GIFT10</li><li>Spend $150, receive a $20 gift card. Use promo code: GIFT20</li><li>Spend $200, receive a $30 gift card. Use promo code: GIFT30</li><li>Spend $250, receive a $40 gift card. Use promo code: GIFT40</li><li>Spend $300, receive a $50 gift card. Use promo code: GIFT50</li><li>Spend $350 or more, receive a $60 gift card. Use promo code: GIFT60</li></ul><p>This offer ends December 31st, 2026 at 11:59pm ET. Gift cards do not expire. Cannot be combined with any other offers or promotions. Maximum one gift card of up to $60 value can be accrued per order.</p><p>These free promotional gift cards do not have cash value and cannot be returned or cashed in. They solely function as discounts on a future purchase.</p>",
         "button_text": "SHOP GIFT CARDS",
@@ -271,6 +290,7 @@
     "main",
     "simple_image_with_text_QnRnQx",
     "rich_text_ciKkgX",
+    "rich_text_qqEPBz",
     "rich_text_LGDMQX",
     "rich_text_bXHDLr",
     "rich_text_Dwafai",
