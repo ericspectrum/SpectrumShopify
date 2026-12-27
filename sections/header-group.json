@@ -14,18 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "message_fVaJNn": {
-          "type": "message",
-          "settings": {
-            "text": "LAST MINUTE? GET THEM A SPECTRUM BOUTIQUE GIFT CARD!",
-            "announceUrl": "shopify://products/spectrum-boutique-gift-card-1",
-            "learn_more_text": "Learn more",
-            "title": "",
-            "content": "",
-            "button_text": "",
-            "button_link": ""
-          }
-        },
         "message_qQkEad": {
           "type": "message",
           "settings": {
@@ -64,7 +52,6 @@
         }
       },
       "block_order": [
-        "message_fVaJNn",
         "message_qQkEad",
         "message_F8jnpi",
         "message_qcfbRX"
