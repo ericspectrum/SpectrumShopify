@@ -47,6 +47,7 @@
         },
         "column_LciBjT": {
           "type": "column",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/December_Gift_Card_Promo_74c8bbef-bfbc-4ae5-a5fd-08a123871347.png",
             "heading": "Free Gift!",
