@@ -28,7 +28,7 @@
         "column_Acpwkb": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/COTR_December_2026.png",
+            "image": "shopify://shop_images/SPORTSHEETS_SALE_AT_SPECTRUM_BOUTIQUE_5547c7c9-1f25-4c24-bbd8-a79abdda9176.png",
             "heading": "Sportsheets Sale",
             "description": "Take 30% off all Sportsheets sex toys, kink gear, position aids, and more, thru January!\nUse code: INTHESHEETS",
             "link": "shopify://collections/sport-sheets-sex-toys",
@@ -38,39 +38,27 @@
         "column_Dmp3qE": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Evolved_Sex_Toys_at_Spectrum_Boutique.png",
-            "heading": "Evolved",
-            "description": "All Evolved sex toys, including Gender X and Playboy Pleasure are on sale thru December! Get 20% off  with code: EVOLVED20",
-            "link": "shopify://collections/evolved-sex-toys",
-            "button_text": "Shop Evolved"
-          }
-        },
-        "column_LciBjT": {
-          "type": "column",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/December_Gift_Card_Promo_74c8bbef-bfbc-4ae5-a5fd-08a123871347.png",
-            "heading": "Free Gift!",
-            "description": "'Tis the season for giving.. and receiving! Spend $100 or more and receive a FREE $10–$60 gift card. The more you give, the more you get.",
-            "link": "shopify://pages/coupons",
-            "button_text": "Learn More"
+            "image": "shopify://shop_images/NASSTOYS_DEC_24_EMAIL_7bcdec3e-75c4-4596-86d8-11104f1f2e4c.png",
+            "heading": "Nasstoys Sale",
+            "description": "All Nasstoys colorful, innovative, and affordable body-safe toys are on sale! Take 30% off all January.\nUse code: GETNASSTY",
+            "link": "shopify://collections/nasstoys-sex-toys",
+            "button_text": "Shop Nasstoys"
           }
         },
         "column_nNiD4c": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/BLACK_FRIDAY_AND_CYBER_MONDAY_SALE_AT_SPECTRUM_BOUTIQUE.png",
-            "heading": "Gift Guides",
-            "description": "Trying to find the perfect sexy gift? Check out these top gift recommendations from our team of sex educators!",
-            "link": "shopify://pages/holiday-gift-guides",
-            "button_text": "Read Guides"
+            "image": "shopify://shop_images/Creature_Cocks_Deep_Seeker_Gyrating_Octopus_3_Spectrum_Boutique_e5da3798-5ef7-4202-99f9-09c8ae8a76a2.webp",
+            "heading": "New Arrivals!",
+            "description": "Embrace the new year's vibes by exploring what's new in sex toys! Check out our hottest new arrivals.",
+            "link": "shopify://collections/new-arrivals",
+            "button_text": "Shop New In"
           }
         }
       },
       "block_order": [
         "column_Acpwkb",
         "column_Dmp3qE",
-        "column_LciBjT",
         "column_nNiD4c"
       ],
       "settings": {
