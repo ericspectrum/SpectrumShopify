@@ -320,15 +320,6 @@
             "heading": "PARTNER WITH US",
             "descp": "<p>We're always looking for innovative ways to partner with members of the Spectrum community. Join our affiliate program, pitch us a social media campaign, tell us about your company and products, or share other creative ideas for working together! </p><p>We can't take on every partnership, but we'd love to hear your ideas and see if it's a good match.</p><p>Send us an email at <a href=\"mailto:info@spectrumboutique.com\" title=\"mailto:info@spectrumboutique.com\">info@spectrumboutique.com</a> and one of our team members will follow up. We can't wait to hear from you.</p><p></p>"
           }
-        },
-        "block_twwdhy": {
-          "type": "block",
-          "disabled": true,
-          "settings": {
-            "heading_ID": "december gift card",
-            "heading": "DECEMBER GIFT CARD PROMO",
-            "descp": "<p>From December 5th thru December 31st, 2024, you can receive a free gift card to use on your next purchase (or share with a friend!) when you spend $100 or more. The value of the gift card depends on the amount you spend. To get this deal, you must add a gift card in the correct amount to your shopping cart, then add the corresponding promo code at checkout.</p><ul><li>Spend $100, receive a $10 gift card. Use promo code: GIFT10</li><li>Spend $150, receive a $20 gift card. Use promo code: GIFT20</li><li>Spend $200, receive a $30 gift card. Use promo code: GIFT30</li><li>Spend $250, receive a $40 gift card. Use promo code: GIFT40</li><li>Spend $300, receive a $50 gift card. Use promo code: GIFT50</li><li>Spend $350 or more, receive a $60 gift card. Use promo code: GIFT60</li></ul><p>This offer ends December 31st, 2024 at 11:59pm ET. Gift cards do not expire. Cannot be combined with any other offers or promotions. Maximum one gift card of up to $60 value can be accrued per order.</p><p>These free promotional gift cards do not have cash value and cannot be returned or cashed in. They solely function as discounts on a future purchase.</p>"
-          }
         }
       },
       "block_order": [
@@ -338,8 +329,7 @@
         "block_M4X3JE",
         "block_gTeg77",
         "block_t6Rac3",
-        "block_JfqKrc",
-        "block_twwdhy"
+        "block_JfqKrc"
       ],
       "settings": {}
     }
